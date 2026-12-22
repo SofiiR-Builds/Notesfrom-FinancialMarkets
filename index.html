@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="description" content="Detailed study notes for Yale Financial Markets Lectures 1 and 2 by Professor Robert J. Shiller."> <title>Financial Markets | Robert J. Shiller</title>
+
+<style> :root { --bg: #080f1e; --surface: #111d32; --surface2: #172640; --gold: #d9b66f; --text: #e9edf5; --muted: #a4b0c3; --border: #293b57; --green: #76c9a1; } * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; } body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--text); line-height: 1.8; } a { color: var(--gold); text-decoration: none; } a:hover { opacity: .8; } .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); width: 0%; z-index: 1000; } header { background: linear-gradient(135deg, #101f3b, #080f1e); padding: 75px 20px 65px; text-align: center; border-bottom: 1px solid var(--border); } .tag { color: var(--gold); letter-spacing: 4px; font-size: 12px; text-transform: uppercase; } header h1 { font-size: clamp(36px, 6vw, 65px); margin: 20px 0; line-height: 1.15; } header h1 span { color: var(--gold); } header p { color: var(--muted); font-size: 17px; } .professor { margin-top: 25px; color: var(--gold); font-size: 15px; } nav { position: sticky; top: 0; background: rgba(8,15,30,.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; display: flex; justify-content: center; flex-wrap: wrap; padding: 12px; gap: 25px; } nav a { font-size: 13px; color: var(--muted); font-family: Arial, sans-serif; } nav a:hover { color: var(--gold); } .container { max-width: 1050px; margin: auto; padding: 40px 24px; } .intro { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px; margin: 20px 0 50px; } h2 { color: var(--gold); font-size: 32px; margin: 55px 0 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; } h3 { color: #f1d99f; font-size: 21px; margin: 30px 0 12px; } p { margin: 12px 0; color: var(--text); } ul, ol { padding-left: 25px; margin: 12px 0; } li { margin: 6px 0; } .muted { color: var(--muted); } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 25px 0; } .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; transition: .25s; } .card:hover { transform: translateY(-4px); border-color: var(--gold); } .card h3 { margin-top: 0; } .formula { background: #050b16; border-left: 3px solid var(--gold); padding: 18px; margin: 18px 0; border-radius: 5px; color: #f3dba7; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 15px; } .note { background: rgba(217,182,111,.09); border: 1px solid rgba(217,182,111,.3); padding: 20px; border-radius: 8px; margin: 20px 0; } table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; } th, td { border: 1px solid var(--border); padding: 12px; text-align: left; } th { background: var(--surface2); color: var(--gold); } td { background: var(--surface); } details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; padding: 16px 20px; } summary { cursor: pointer; color: var(--gold); font-size: 17px; font-weight: bold; } details p { margin-top: 15px; } .section-label { color: var(--green); font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; } footer { text-align: center; border-top: 1px solid var(--border); padding: 40px 20px; color: var(--muted); margin-top: 60px; } button { background: var(--gold); color: #101522; border: none; border-radius: 5px; padding: 10px 16px; cursor: pointer; font-weight: bold; margin: 10px 5px 10px 0; } button:hover { background: #f0d395; } @media(max-width:600px) { header { padding: 55px 18px; } nav { gap: 13px; } nav a { font-size: 11px; } .container { padding: 25px 17px; } h2 { font-size: 26px; } table { font-size: 12px; } th, td { padding: 8px; } } </style>
+
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header> <div class="tag">Yale University · Financial Economics</div> <h1>Financial <span>Markets</span></h1> <p>A comprehensive study guide to Lectures 1 and 2</p> <div class="professor">Professor Robert J. Shiller</div> <p class="muted">Economics · Mathematics · Statistics · Financial Theory</p> </header>
+
+<nav> <a href="#overview">Overview</a> <a href="#lecture1">Lecture 1</a> <a href="#lecture2">Lecture 2</a> <a href="#theory">Theories</a> <a href="#formulas">Formula Sheet</a> <a href="#conclusion">Conclusion</a> </nav>
+
+<main class="container">
+
+<section id="overview"> <div class="intro"> <div class="section-label">Course Introduction</div> <h2 style="margin-top:10px">Understanding Financial Markets</h2> <p> Financial markets are mechanisms through which individuals, businesses and governments allocate capital, transfer resources across time and manage uncertainty. </p> <p> These notes explore the theoretical, mathematical and statistical foundations of finance through the first two lectures of Professor Robert J. Shiller's Yale course. </p> </div>
+
+<div class="grid">
+    <div class="card">
+        <h3>01 · Lecture One</h3>
+        <p>Introduction to Financial Markets</p>
+        <p class="muted">Purpose of finance, institutions, capital allocation and society.</p>
+        <a href="#lecture1">Explore Lecture →</a>
+    </div>
+    <div class="card">
+        <h3>02 · Lecture Two</h3>
+        <p>Risk and Financial Crises</p>
+        <p class="muted">Probability, statistics, risk management and financial crises.</p>
+        <a href="#lecture2">Explore Lecture →</a>
+    </div>
+    <div class="card">
+        <h3>03 · Mathematics</h3>
+        <p>Quantitative Foundations</p>
+        <p class="muted">Returns, probability, variance, correlation and regression.</p>
+        <a href="#formulas">Explore Formulas →</a>
+    </div>
+</div>
+
+
+</section>
+
+<!-- LECTURE ONE -->
+
+<section id="lecture1"> <div class="section-label">Lecture 01</div> <h2>Introduction to Financial Markets</h2>
+
+<p>
+The first lecture establishes the philosophical and economic
+foundations of finance. Professor Shiller explains why financial
+markets are essential to economic development and civilisation.
+</p>
+
+<h3>1. What is Finance?</h3>
+<p>
+Finance is the study of allocating resources across time,
+transferring resources between individuals and managing uncertainty.
+</p>
+
+<div class="grid">
+    <div class="card">
+        <h3>Resource Allocation</h3>
+        <p>Connecting people who have savings with businesses and individuals who need capital.</p>
+    </div>
+    <div class="card">
+        <h3>Intertemporal Allocation</h3>
+        <p>Transferring purchasing power between the present and the future through saving and borrowing.</p>
+    </div>
+    <div class="card">
+        <h3>Risk Management</h3>
+        <p>Managing uncertainty through insurance, diversification and financial contracts.</p>
+    </div>
+</div>
+
+<h3>2. Finance as an Institution of Civilisation</h3>
+<p>
+Large-scale infrastructure, universities, hospitals, technology
+and manufacturing require enormous amounts of capital.
+Financial markets pool individual savings and make such projects possible.
+</p>
+
+<div class="note">
+    <strong>Central Principle:</strong>
+    Finance makes large-scale economic cooperation possible by
+    connecting savings with productive opportunities.
+</div>
+
+<h3>3. Major Financial Institutions</h3>
+
+<table>
+    <tr><th>Institution</th><th>Primary Function</th></tr>
+    <tr><td>Commercial Banks</td><td>Accept deposits and provide loans.</td></tr>
+    <tr><td>Insurance Companies</td><td>Pool and transfer risks.</td></tr>
+    <tr><td>Stock Markets</td><td>Facilitate ownership and equity financing.</td></tr>
+    <tr><td>Bond Markets</td><td>Allow governments and companies to borrow.</td></tr>
+    <tr><td>Futures Markets</td><td>Help manage future price uncertainty.</td></tr>
+    <tr><td>Investment Banks</td><td>Facilitate capital raising and financial transactions.</td></tr>
+</table>
+
+<h3>4. Equity vs Debt</h3>
+
+<div class="grid">
+    <div class="card">
+        <h3>Equity Financing</h3>
+        <p>A company sells ownership to investors.</p>
+        <ul>
+            <li>Shareholders become owners.</li>
+            <li>May receive dividends.</li>
+            <li>Benefit from capital appreciation.</li>
+            <li>Bear business risk.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Debt Financing</h3>
+        <p>A company borrows money from lenders.</p>
+        <ul>
+            <li>Lenders are creditors.</li>
+            <li>Receive interest payments.</li>
+            <li>Principal is repaid according to the contract.</li>
+            <li>Do not generally receive ownership.</li>
+        </ul>
+    </div>
+</div>
+
+<h3>5. The Moral Purpose of Finance</h3>
+<p>
+Shiller connects finance with the broader purpose of society.
+He discusses philanthropic thinking, wealth creation and the
+responsibility associated with financial institutions.
+</p>
+
+<p>
+Finance can support innovation and economic development, but
+excessive speculation, fraud, conflicts of interest and
+irresponsible risk-taking can damage society.
+</p>
+
+<h3>6. Financial Theory vs Financial Practice</h3>
+
+<table>
+    <tr><th>Financial Theory</th><th>Financial Markets</th></tr>
+    <tr><td>Mathematical models</td><td>Actual institutions</td></tr>
+    <tr><td>Asset pricing</td><td>Stock and bond trading</td></tr>
+    <tr><td>Equilibrium models</td><td>Market behaviour</td></tr>
+    <tr><td>Risk optimisation</td><td>Practical risk management</td></tr>
+</table>
+
+<div class="note">
+    <strong>Lecture 1 Takeaway:</strong>
+    Financial markets are institutions that allocate capital,
+    distribute risks and facilitate economic cooperation.
+    Finance is much more than stock market speculation.
+</div>
+
+
+</section>
+
+<!-- LECTURE TWO -->
+
+<section id="lecture2"> <div class="section-label">Lecture 02</div> <h2>Risk and Financial Crises</h2>
+
+<p>
+The second lecture introduces the mathematical and statistical
+foundations of financial risk. It explores how probability,
+statistical assumptions and interconnected financial systems
+influence the stability of markets.
+</p>
+
+<h3>1. The 2007–08 Financial Crisis</h3>
+
+<p>
+The financial crisis originated in problems associated with the
+American housing and mortgage markets.
+</p>
+
+<details>
+    <summary>Step 1: Housing Bubble</summary>
+    <p>
+    Housing prices increased substantially. Many investors and
+    borrowers believed that property prices would continue rising.
+    This encouraged speculation and aggressive mortgage lending.
+    </p>
+</details>
+
+<details>
+    <summary>Step 2: Subprime Mortgages</summary>
+    <p>
+    Lenders provided mortgages to borrowers with relatively weak
+    credit profiles. Some borrowers could not consistently repay
+    their loans.
+    </p>
+</details>
+
+<details>
+    <summary>Step 3: Mortgage Securitisation</summary>
+    <p>
+    Financial institutions bundled mortgages into pools and
+    transformed expected mortgage payments into securities
+    called Mortgage-Backed Securities (MBS).
+    </p>
+</details>
+
+<details>
+    <summary>Step 4: Housing Prices Declined</summary>
+    <p>
+    Falling property prices increased defaults. The value of
+    mortgage-backed securities declined, causing substantial
+    losses for financial institutions.
+    </p>
+</details>
+
+<details>
+    <summary>Step 5: Financial Contagion</summary>
+    <p>
+    Financial institutions were interconnected. Losses and
+    uncertainty spread throughout the financial system,
+    creating a broader credit crisis.
+    </p>
+</details>
+
+<h3>2. Probability Theory</h3>
+
+<p>
+Probability measures the likelihood of an uncertain event.
+Its value ranges between zero and one.
+</p>
+
+<table>
+    <tr><th>Probability</th><th>Meaning</th></tr>
+    <tr><td>0</td><td>Impossible event</td></tr>
+    <tr><td>0.5</td><td>50% probability</td></tr>
+    <tr><td>1</td><td>Certain event</td></tr>
+</table>
+
+<h3>Random Variables</h3>
+
+<p>
+A random variable is a numerical quantity whose value depends
+on an uncertain outcome.
+</p>
+
+<div class="formula">
+    X = 10,000 with probability 0.60<br>
+    X = -5,000 with probability 0.40
+</div>
+
+<p>
+Here, X represents the profit or loss from an investment.
+</p>
+
+<h3>3. Financial Returns</h3>
+
+<p>
+Investment return measures the percentage gain or loss relative
+to the initial investment.
+</p>
+
+<div class="formula">
+    R = (Pₜ₊₁ - Pₜ + D) / Pₜ
+</div>
+
+<p>Where:</p>
+<ul>
+    <li>Pₜ = Initial price.</li>
+    <li>Pₜ₊₁ = Final price.</li>
+    <li>D = Dividend.</li>
+    <li>R = Total investment return.</li>
+</ul>
+
+<div class="note">
+    <strong>Example:</strong><br>
+    Initial share price = ₹100<br>
+    Final share price = ₹110<br>
+    Dividend = ₹5<br><br>
+    Return = (110 - 100 + 5) / 100<br>
+    <strong>Return = 15%</strong>
+</div>
+
+<h3>Gross Return</h3>
+
+<div class="formula">G = 1 + R</div>
+
+<p>
+A 15% return corresponds to a gross return of 1.15.
+Gross returns are especially useful when calculating compounded returns.
+</p>
+
+<h3>4. Expected Value</h3>
+
+<p>
+Expected value is the probability-weighted average of all
+possible outcomes.
+</p>
+
+<div class="formula">
+    E(X) = Σ pᵢxᵢ
+</div>
+
+<p>Consider these possible investment returns:</p>
+
+<table>
+    <tr><th>Scenario</th><th>Probability</th><th>Return</th></tr>
+    <tr><td>Excellent</td><td>0.20</td><td>30%</td></tr>
+    <tr><td>Good</td><td>0.50</td><td>12%</td></tr>
+    <tr><td>Bad</td><td>0.20</td><td>-10%</td></tr>
+    <tr><td>Very Bad</td><td>0.10</td><td>-30%</td></tr>
+</table>
+
+<div class="formula">
+    E(R) = (0.20 × 30) + (0.50 × 12)<br>
+    + (0.20 × -10) + (0.10 × -30)<br><br>
+    E(R) = 7%
+</div>
+
+<p>
+The expected return is 7%. It does not guarantee that the
+investment will actually generate 7%.
+</p>
+
+<h3>5. Arithmetic Mean vs Geometric Mean</h3>
+
+<p>
+The arithmetic mean measures the average periodic return.
+The geometric mean accounts for compounding.
+</p>
+
+<div class="formula">
+    Arithmetic Mean = ΣRᵢ / n
+</div>
+
+<div class="formula">
+    Geometric Mean = [Π(1 + Rᵢ)]^(1/n) - 1
+</div>
+
+<p>Suppose returns are +20%, +10% and -10%.</p>
+
+<div class="formula">
+    Arithmetic Mean = (20 + 10 - 10) / 3<br>
+    = 6.67%
+</div>
+
+<div class="formula">
+    Geometric Mean = (1.20 × 1.10 × 0.90)^(1/3) - 1<br>
+    ≈ 5.94%
+</div>
+
+<div class="note">
+    <strong>Remember:</strong>
+    Arithmetic mean measures average periodic returns.
+    Geometric mean measures compounded growth over time.
+</div>
+
+<h3>6. Variance and Standard Deviation</h3>
+
+<p>
+Variance measures how far observations are spread around
+their mean. Standard deviation is the square root of variance.
+</p>
+
+<div class="formula">
+    Population Variance: σ² = E[(X - μ)²]
+</div>
+
+<div class="formula">
+    Sample Variance: s² = Σ(Xᵢ - X̄)² / (n - 1)
+</div>
+
+<div class="formula">
+    Standard Deviation: σ = √Variance
+</div>
+
+<p>Example: Investment returns are 8%, 10% and 12%.</p>
+
+<table>
+    <tr><th>Return</th><th>Deviation</th><th>Squared Deviation</th></tr>
+    <tr><td>8%</td><td>-2</td><td>4</td></tr>
+    <tr><td>10%</td><td>0</td><td>0</td></tr>
+    <tr><td>12%</td><td>+2</td><td>4</td></tr>
+</table>
+
+<div class="formula">
+    Sample Variance = (4 + 0 + 4) / 2 = 4<br>
+    Standard Deviation = √4 = 2%
+</div>
+
+<h3>7. Covariance</h3>
+
+<p>
+Covariance measures how two variables move together.
+</p>
+
+<div class="formula">
+    Cov(X,Y) = E[(X - μₓ)(Y - μᵧ)]
+</div>
+
+<ul>
+    <li>Positive covariance: Variables tend to move together.</li>
+    <li>Negative covariance: Variables tend to move in opposite directions.</li>
+    <li>Zero covariance: No linear co-movement on average.</li>
+</ul>
+
+<h3>8. Correlation</h3>
+
+<p>
+Correlation is a standardised measure of the linear relationship
+between two variables.
+</p>
+
+<div class="formula">
+    ρ = Cov(X,Y) / (σₓ × σᵧ)
+</div>
+
+<table>
+    <tr><th>Correlation</th><th>Interpretation</th></tr>
+    <tr><td>+1</td><td>Perfect positive relationship</td></tr>
+    <tr><td>+0.8</td><td>Strong positive relationship</td></tr>
+    <tr><td>0</td><td>No linear relationship</td></tr>
+    <tr><td>-0.8</td><td>Strong negative relationship</td></tr>
+    <tr><td>-1</td><td>Perfect negative relationship</td></tr>
+</table>
+
+<h3>9. Independence and Law of Large Numbers</h3>
+
+<p>
+Two events are independent when the occurrence of one does not
+change the probability of the other.
+</p>
+
+<div class="formula">
+    P(A ∩ B) = P(A) × P(B)
+</div>
+
+<p>
+The Law of Large Numbers states that the sample average
+approaches the expected value as the number of independent
+observations increases, under appropriate assumptions.
+</p>
+
+<div class="formula">
+    X̄ₙ = (X₁ + X₂ + ... + Xₙ) / n<br>
+    X̄ₙ → E(X)
+</div>
+
+<div class="note">
+    <strong>Insurance Example:</strong><br>
+    Suppose 10,000 people have a 1% probability of an insured
+    event occurring during a year.<br><br>
+    Expected claims = 10,000 × 0.01 = 100.<br><br>
+    Pooling many independent risks makes aggregate claims
+    more predictable.
+</div>
+
+<p>
+However, if many insured individuals face the same flood,
+earthquake or other common shock, their risks are correlated.
+Risk pooling becomes less effective.
+</p>
+
+<h3>10. Value at Risk (VaR)</h3>
+
+<p>
+Value at Risk estimates a loss threshold over a specified
+period and confidence level.
+</p>
+
+<div class="formula">
+    VaR ≈ Portfolio Value × Z × Standard Deviation
+</div>
+
+<p>Example:</p>
+
+<ul>
+    <li>Portfolio = ₹1 crore.</li>
+    <li>Daily standard deviation = 1%.</li>
+    <li>95% one-tailed Z-score = 1.645.</li>
+</ul>
+
+<div class="formula">
+    VaR = 1,00,00,000 × 1.645 × 0.01<br>
+    VaR = ₹1,64,500
+</div>
+
+<p>
+Under the model assumptions, there is a 5% probability of
+exceeding this estimated loss threshold.
+</p>
+
+<div class="note">
+    VaR does not represent the maximum possible loss.
+    Extreme losses can exceed VaR substantially.
+</div>
+
+<h3>11. Regression Analysis</h3>
+
+<p>
+Regression is a statistical technique used to estimate
+relationships between variables.
+</p>
+
+<div class="formula">
+    Rₐ = α + βRₘ + ε
+</div>
+
+<table>
+    <tr><th>Variable</th><th>Meaning</th></tr>
+    <tr><td>Rₐ</td><td>Asset return</td></tr>
+    <tr><td>α</td><td>Regression intercept</td></tr>
+    <tr><td>β</td><td>Market sensitivity</td></tr>
+    <tr><td>Rₘ</td><td>Market return</td></tr>
+    <tr><td>ε</td><td>Unexplained residual</td></tr>
+</table>
+
+<h3>12. Systematic vs Idiosyncratic Risk</h3>
+
+<div class="grid">
+    <div class="card">
+        <h3>Systematic Risk</h3>
+        <p>Risk affecting the broader market.</p>
+        <ul>
+            <li>Recessions</li>
+            <li>Inflation</li>
+            <li>Interest rates</li>
+            <li>Financial crises</li>
+        </ul>
+        <p class="muted">Cannot be eliminated through ordinary diversification.</p>
+    </div>
+
+    <div class="card">
+        <h3>Idiosyncratic Risk</h3>
+        <p>Risk specific to an individual company.</p>
+        <ul>
+            <li>Management problems</li>
+            <li>Factory accidents</li>
+            <li>Product failures</li>
+            <li>Company-specific news</li>
+        </ul>
+        <p class="muted">Can often be reduced through diversification.</p>
+    </div>
+</div>
+
+<div class="formula">
+    Var(Rₐ) = β²Var(Rₘ) + Var(ε)
+</div>
+
+<p>
+This variance decomposition assumes that the regression
+residual is uncorrelated with the market factor.
+</p>
+
+<h3>13. Normal Distribution</h3>
+
+<p>
+The normal distribution is a continuous probability distribution
+characterised by a symmetric, bell-shaped curve.
+</p>
+
+<div class="formula">
+    f(x) = [1 / (σ√2π)] × e^[-(x-μ)²/(2σ²)]
+</div>
+
+<p>The 68–95–99.7 rule:</p>
+
+<table>
+    <tr><th>Range</th><th>Approximate Probability</th></tr>
+    <tr><td>Within 1 standard deviation</td><td>68%</td></tr>
+    <tr><td>Within 2 standard deviations</td><td>95%</td></tr>
+    <tr><td>Within 3 standard deviations</td><td>99.7%</td></tr>
+</table>
+
+<h3>14. Fat-Tailed Distributions</h3>
+
+<p>
+Financial markets can experience extreme price movements
+more frequently than a simple normal distribution predicts.
+</p>
+
+<p>
+A fat-tailed distribution has relatively more probability
+in its extreme regions.
+</p>
+
+<div class="note">
+    <strong>Important Insight:</strong>
+    Financial models based on normal distributions can
+    underestimate extreme market events.
+</div>
+
+<p>
+Benoit Mandelbrot studied the statistical properties of
+financial price movements and challenged conventional
+assumptions about Gaussian distributions.
+</p>
+
+<p>
+Nassim Nicholas Taleb later popularised the idea of
+Black Swan events: rare, high-impact events that are
+difficult to anticipate.
+</p>
+
+<div class="note">
+    <strong>Lecture 2 Takeaway:</strong>
+    Financial risk is not simply about individual assets.
+    It depends on probability, correlations, interconnected
+    institutions and the limitations of statistical models.
+</div>
+
+
+</section>
+
+<!-- THEORY -->
+
+<section id="theory"> <div class="section-label">Financial Economics</div> <h2>Important Theoretical Foundations</h2>
+
+<h3>1. Modern Portfolio Theory – Harry Markowitz</h3>
+
+<p>
+Modern Portfolio Theory demonstrates that portfolio risk
+depends on the individual risks of assets and their
+relationships with one another.
+</p>
+
+<div class="formula">
+    σp² = wA²σA² + wB²σB² + 2wAwBCov(A,B)
+</div>
+
+<p>
+Diversification can reduce portfolio volatility when assets
+are not perfectly positively correlated.
+</p>
+
+<h3>2. Capital Asset Pricing Model (CAPM)</h3>
+
+<p>
+CAPM describes the relationship between expected return
+and systematic risk.
+</p>
+
+<div class="formula">
+    E(Ri) = Rf + βi[E(Rm) - Rf]
+</div>
+
+<p>Example:</p>
+<ul>
+    <li>Risk-free rate = 6%.</li>
+    <li>Expected market return = 12%.</li>
+    <li>Beta = 1.5.</li>
+</ul>
+
+<div class="formula">
+    E(Ri) = 6 + 1.5(12 - 6)<br>
+    Expected Return = 15%
+</div>
+
+<h3>3. Efficient Market Hypothesis</h3>
+
+<p>
+Associated particularly with economist Eugene Fama,
+the Efficient Market Hypothesis argues that asset prices
+reflect available information to varying degrees.
+</p>
+
+<table>
+    <tr><th>Form</th><th>Information Reflected</th></tr>
+    <tr><td>Weak</td><td>Historical market information</td></tr>
+    <tr><td>Semi-strong</td><td>All publicly available information</td></tr>
+    <tr><td>Strong</td><td>All information, including private information</td></tr>
+</table>
+
+<p>
+Robert Shiller's research into market behaviour, bubbles
+and asset-price volatility provides an important perspective
+on the limitations of idealised market models.
+</p>
+
+
+</section>
+
+<!-- FORMULAS -->
+
+<section id="formulas"> <div class="section-label">Revision Resource</div> <h2>Mathematical Formula Sheet</h2>
+
+<p>Use this section for quick revision.</p>
+
+<table>
+    <tr><th>Concept</th><th>Formula</th></tr>
+    <tr><td>Simple Return</td><td>R = (Pₜ₊₁ - Pₜ + D) / Pₜ</td></tr>
+    <tr><td>Gross Return</td><td>G = 1 + R</td></tr>
+    <tr><td>Expected Value</td><td>E(X) = Σpᵢxᵢ</td></tr>
+    <tr><td>Arithmetic Mean</td><td>X̄ = ΣXᵢ / n</td></tr>
+    <tr><td>Geometric Mean</td><td>[Π(1+Rᵢ)]^(1/n) - 1</td></tr>
+    <tr><td>Population Variance</td><td>σ² = E[(X-μ)²]</td></tr>
+    <tr><td>Sample Variance</td><td>s² = Σ(Xᵢ-X̄)²/(n-1)</td></tr>
+    <tr><td>Standard Deviation</td><td>σ = √Variance</td></tr>
+    <tr><td>Covariance</td><td>E[(X-μₓ)(Y-μᵧ)]</td></tr>
+    <tr><td>Correlation</td><td>ρ = Cov(X,Y)/(σₓσᵧ)</td></tr>
+    <tr><td>Z-score</td><td>Z = (X-μ)/σ</td></tr>
+    <tr><td>Regression</td><td>Y = α + βX + ε</td></tr>
+    <tr><td>CAPM</td><td>E(Ri) = Rf + βi(E(Rm)-Rf)</td></tr>
+</table>
+
+<button onclick="window.print()">Print / Save as PDF</button>
+<button onclick="expandAll()">Expand All Topics</button>
+<button onclick="collapseAll()">Collapse All Topics</button>
+
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section id="conclusion"> <div class="section-label">Final Thoughts</div> <h2>The Bigger Picture</h2>
+
+<p>
+Financial markets are not simply mechanisms for predicting
+stock prices. They are systems for allocating resources,
+transferring risk and managing uncertainty.
+</p>
+
+<p>
+Understanding expected returns without understanding risk
+creates an incomplete picture of finance.
+</p>
+
+<p>
+Understanding individual asset risk without understanding
+correlation creates an incomplete picture of portfolio management.
+</p>
+
+<p>
+And understanding historical probabilities without recognising
+extreme events can create dangerous financial assumptions.
+</p>
+
+<div class="note">
+    <h3>Three Fundamental Lessons</h3>
+    <ol>
+        <li>Finance enables economic cooperation and capital allocation.</li>
+        <li>Probability and statistics provide tools for understanding uncertainty.</li>
+        <li>Risk models are only as reliable as the assumptions behind them.</li>
+    </ol>
+</div>
+
+<h3>Original Course Lectures</h3>
+<p>Revisit the original lectures:</p>
+<ul>
+    <li><a href="https://youtu.be/WQui_3Hpmmc" target="_blank" rel="noopener">Lecture 1 – Introduction</a></li>
+    <li><a href="https://youtu.be/QbosMr2JVrc" target="_blank" rel="noopener">Lecture 2 – Risk and Financial Crises</a></li>
+</ul>
+
+<p>
+These notes are supplementary study material based on the
+topics discussed in the lectures, not official Yale course material.
+</p>
+
+
+</section>
+
+</main>
+
+<footer> <p>FINANCIAL MARKETS</p> <p>Study Notes · Lectures 01 & 02</p> <p>Based on the Yale course by Professor Robert J. Shiller</p> <p class="muted">Created for educational and personal learning purposes.</p> <p style="margin-top:15px;color:var(--gold)">Learn. Understand. Compound Knowledge.</p> </footer>
+
+<script> window.addEventListener("scroll", function() { const scrollTop = document.documentElement.scrollTop; const height = document.documentElement.scrollHeight - document.documentElement.clientHeight; const progress = height > 0 ? (scrollTop / height) * 100 : 0; document.getElementById("progress").style.width = progress + "%"; }); function expandAll() { document.querySelectorAll("details").forEach(item => { item.open = true; }); } function collapseAll() { document.querySelectorAll("details").forEach(item => { item.open = false; }); } </script>
+
+</body> </html>
